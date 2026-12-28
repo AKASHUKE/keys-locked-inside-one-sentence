@@ -18,6 +18,12 @@ function checkExcuse(text: string): void {
   if (text !== text.trim()) {
     throw new Error("excuse must not carry leading or trailing space");
   }
+  if (/ {2}/.test(text)) {
+    throw new Error("excuse must not contain double spaces");
+  }
+  if (!/^[A-Z]/.test(text)) {
+    throw new Error("excuse must start with a capital letter");
+  }
   // Exactly one sentence: a single terminal punctuation mark, at the end.
   const terminators = text.match(/[.!?]/g) ?? [];
   if (terminators.length !== 1 || !/[.!?]$/.test(text)) {
